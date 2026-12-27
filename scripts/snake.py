@@ -78,17 +78,17 @@ def draw(total, contributions, saved):
     active = sum(1 for d in days if contributions[d] or level[d])
     solved = f'{int(solved + .01) // 10 * 10}+'
 
-    out, x = px(28, 37, 'SAUDOX', 7, CREAM), 832
+    out, x = px(28, 24, 'SAUDOX', 5.5, CREAM), 832
     for number, label, color in [(str(active), 'active days', CREAM), (solved, 'solved', YEL), (str(total), 'contributions', GREEN)]:
-        out += px(x, 32, number, 5, color, 'end') + px(x, 76, label, 2.5, DIM, 'end')
-        x -= max(wid(number, 5), wid(label, 2.5)) + 30
+        out += px(x, 22, number, 3.6, color, 'end') + px(x, 54, label, 1.8, DIM, 'end')
+        x -= max(wid(number, 3.6), wid(label, 1.8)) + 26
 
     # Down one week, up the next, then back to the start along the bottom edge.
     size, weeks = 15.2, -(-len(days) // 7)
     path = [(w, r) for w in range(weeks) for r in (range(7) if w % 2 == 0 else range(6, -1, -1))]
     loop = path + [(weeks - 1, r) for r in range(path[-1][1] + 1, 8)] + [(w, 7) for w in range(weeks - 2, -2, -1)] + [(-1, r) for r in range(6, -1, -1)]
     reached = {cell: i / len(loop) for i, cell in enumerate(path)}
-    center = lambda cell: (28 + (cell[0] + .5) * size, 120 + (cell[1] + .5) * size)
+    center = lambda cell: (28 + (cell[0] + .5) * size, 82 + (cell[1] + .5) * size)
     for i, d in enumerate(days):
         cell = divmod(i, 7)
         x, y = (round(v - 6, 1) for v in center(cell))
@@ -109,12 +109,12 @@ def draw(total, contributions, saved):
         out += (f'<rect x="-6.5" y="-6.5" width="13" height="13" fill="{CREAM if k else RED}"><animateMotion path="{line}" '
                 f'dur="{SECONDS}s" begin="{k * SECONDS / len(loop) - SECONDS:.3f}s" repeatCount="indefinite"/></rect>')
 
-    x, y = 28, 252
+    x, y = 28, 211
     for label in ('GitHub', 'Problem solving', 'Both'):
-        out += (f'<path fill="{GREEN}" d="M{x} {y}h16l-16 16z"/><path fill="{GOLD[4]}" d="M{x + 16} {y}v16h-16z"/>' if label == 'Both'
-                else R(x, y, 16, 16, GREEN if label == 'GitHub' else GOLD[4])) + px(x + 26, y - 1, label, 2.5, CREAM)
-        x = round(x + 56 + wid(label, 2.5))
-    panel('snake', 860, 288, f'A snake eats a year of activity: {total} GitHub contributions, {solved} problems solved, {active} active days', out)
+        out += (f'<path fill="{GREEN}" d="M{x} {y}h12l-12 12z"/><path fill="{GOLD[4]}" d="M{x + 12} {y}v12h-12z"/>' if label == 'Both'
+                else R(x, y, 12, 12, GREEN if label == 'GitHub' else GOLD[4])) + px(x + 20, y - .5, label, 1.8, CREAM)
+        x = round(x + 42 + wid(label, 1.8))
+    panel('snake', 860, 240, f'A snake eats a year of activity: {total} GitHub contributions, {solved} problems solved, {active} active days', out)
     print(f'{total} contributions, {solved} solved, {active} active days')
 
 
