@@ -143,6 +143,25 @@ GRAPH = """
 ................"""
 
 
+FOUR = """
+................
+.bbbbbbbbbbbbbb.
+.b............b.
+.b............b.
+.b....yy......b.
+.b....yy......b.
+.b....rr.yy...b.
+.b....rr.yy...b.
+.b.rr.yy.rr...b.
+.b.rr.yy.rr...b.
+.b.yy.rr.yy.rrb.
+.b.yy.rr.yy.rrb.
+.bbbbbbbbbbbbbb.
+..bb........bb..
+.bbbb......bbbb.
+................"""
+
+
 def responsive(full, small, breakpoint):
     return (f'<style>.small{{display:none}}@media(max-width:{breakpoint}px){{'
             '.full{display:none}.small{display:inline}}</style>'
@@ -183,3 +202,4 @@ if __name__ == "__main__":
 
     card("sorting", "Sorting replay", ["Step through six", "sorts on one array."], BARS, "REPLAY", BLUE)
     card("graph", "Graph benchmarks", ["Compare MSTs and", "shortest paths."], GRAPH, "CHARTS", RED)
+    card("connect4", "Connect 4", ["Play all 42 moves", "against a minimax AI."], FOUR, "PLAY", RED)
