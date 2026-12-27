@@ -107,9 +107,54 @@ ggg.ggg..rrr.rrr
 ................"""
 
 
+BARS = """
+................
+.............bb.
+.............bb.
+..........bb.bb.
+..........bb.bb.
+..........bb.bb.
+.......yy.bb.bb.
+.......yy.bb.bb.
+....bb.yy.bb.bb.
+....bb.yy.bb.bb.
+.bb.bb.yy.bb.bb.
+.bb.bb.yy.bb.bb.
+.bb.bb.yy.bb.bb.
+................
+.wwwwwwwwwwwwww.
+................"""
+GRAPH = """
+..........rrr...
+..........rrr...
+.........wrrrw..
+........w.w...w.
+..yyy..w..w..ggg
+..yyyww...w..ggg
+..yyy.....w.wggg
+...w.w....ww..w.
+...w..w..rrr..w.
+...w...w.rrr..w.
+..rrr...wrrr..w.
+..rrr..ww..w..w.
+..rrrww.....wyyy
+.............yyy
+.............yyy
+................"""
+
+
+def responsive(full, small, breakpoint):
+    return (f'<style>.small{{display:none}}@media(max-width:{breakpoint}px){{'
+            '.full{display:none}.small{display:inline}}</style>'
+            f'<g class="full">{full}</g><g class="small">{small}</g>')
+
+
 def card(name, title, lines, icon, action, color, team=False):
     """The name opens the repository. The adjacent button opens the demo."""
     art = bmp(10, 21, icon, 3, dict(w=CREAM, r=RED, b=BLUE, g=GREEN, y=YEL, d="#66666a"))
+    short = {"genre": "Music NN", "trees": "BST / RBT", "sudoku": "Sudoku",
+             "sorting": "Sorting", "graph": "Graphs"}.get(name, title)
+    compact = art + px(68, 29, short, 4.3, color)
     art += px(68, 12, title, 2.4, color)
     if team:
         x = 68 + wid(title, 2.4) + 10
@@ -119,11 +164,13 @@ def card(name, title, lines, icon, action, color, team=False):
         assert wid(line, 2) <= 252, line
         art += px(68, 39 + i * 21, line, 2, CREAM)
     label = title + (". Team project. " if team else ". ") + " ".join(lines)
-    panel(name, 327, 90, label, art)
+    panel(name, 327, 90, label, responsive(art, compact, 240))
 
     button = R(4, 29, 86, 41, "#424242") + R(4, 24, 86, 41, color)
     button += px(47, 37, action, 1.9, BG, "middle")
-    panel(name + "-link", 99, 90, action, button)
+    arrow = R(8, 13, 81, 64, color)
+    arrow += bmp(31, 24, "..k....\n..kk...\n..kkk..\nkkkkkk.\n..kkk..\n..kk...\n..k....", 6, {"k": BG})
+    panel(name + "-link", 99, 90, action, responsive(button, arrow, 73))
 
 
 if __name__ == "__main__":
@@ -133,3 +180,6 @@ if __name__ == "__main__":
     card("sudoku", "Sudoku solver", ["Follow every guess", "and deduction."], GRID, "PLAY", RED)
     card("huffman", "Huffman", ["Turn text into a", "downloadable archive."], ARCHIVE, "TRY IT", YEL)
     card("trees", "BST vs. red-black", ["Compare heights for", "100,000 inserts."], TREE, "CHARTS", GREEN)
+
+    card("sorting", "Sorting replay", ["Step through six", "sorts on one array."], BARS, "REPLAY", BLUE)
+    card("graph", "Graph benchmarks", ["Compare MSTs and", "shortest paths."], GRAPH, "CHARTS", RED)
