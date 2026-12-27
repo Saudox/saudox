@@ -71,34 +71,65 @@ GRID = """
 .rrrr.wwww.wwww.
 ................"""
 
-# Each row has two links. Keep the project and the action the same height.
-def row(name, title, lines, icon, action, color, team=True):
-    art = bmp(24, 20, icon, 5, dict(w=CREAM, r=RED, b=BLUE, g=GREEN, y=YEL, d="#66666a"))
-    art += px(130, 18, title, 3, color)
-    if team:
-        x = 130 + wid(title, 3) + 20
-        art += R(x, 17, 68, 24, "#353535") + px(x + 34, 22, "TEAM", 2, CREAM, "middle")
-    for i, line in enumerate(lines):
-        assert wid(line, 2.35) <= 532
-        art += px(130, 54 + i * 26, line, 2.35, CREAM)
-    label = title + ". " + " ".join(lines)
-    panel(name, 672, 120, label, art)
+ARCHIVE = """
+..wwwwwwwwwww...
+..wyyyywyyyyww..
+..wyyywyyyywyww.
+..wyyyywyyywwww.
+..wyyywyyyyyyyw.
+..wyyyywyyyyyyw.
+..wyyywyyyyyyyw.
+..wyyyywyyyyyyw.
+..wyywwwwyyyyyw.
+..wyywyywyyyyyw.
+..wyywwwwyyyyyw.
+..wyyyyyyyyyyyw.
+..wyyyyyyyyyyyw.
+..wwwwwwwwwwwww.
+................
+................"""
+TREE = """
+......gggg......
+......gggg......
+......gggg......
+.......ww.......
+...wwwwwwwwww...
+...w........w...
+..rrr......ggg..
+..rrr......ggg..
+..rrr......ggg..
+...w........w...
+.wwwww....wwwww.
+.w...w....w...w.
+ggg.ggg..rrr.rrr
+ggg.ggg..rrr.rrr
+ggg.ggg..rrr.rrr
+................"""
 
-    button = R(10, 36, 154, 58, "#424242") + R(10, 30, 154, 57, color)
-    button += px(87, 49, action, 2.6, BG, "middle")
-    panel(name + "-link", 188, 120, action, button)
+
+def card(name, title, lines, icon, action, color, team=False):
+    """The name opens the repository. The adjacent button opens the demo."""
+    art = bmp(10, 21, icon, 3, dict(w=CREAM, r=RED, b=BLUE, g=GREEN, y=YEL, d="#66666a"))
+    art += px(68, 12, title, 2.4, color)
+    if team:
+        x = 68 + wid(title, 2.4) + 10
+        assert x + 50 <= 325
+        art += R(x, 11, 50, 19, "#353535") + px(x + 25, 15, "TEAM", 1.5, CREAM, "middle")
+    for i, line in enumerate(lines):
+        assert wid(line, 2) <= 252, line
+        art += px(68, 39 + i * 21, line, 2, CREAM)
+    label = title + (". Team project. " if team else ". ") + " ".join(lines)
+    panel(name, 327, 90, label, art)
+
+    button = R(4, 29, 86, 41, "#424242") + R(4, 24, 86, 41, color)
+    button += px(47, 37, action, 1.9, BG, "middle")
+    panel(name + "-link", 99, 90, action, button)
 
 
 if __name__ == "__main__":
-    row("jaryn", "Jaryn Mail",
-        ["I added date range search and a way", "to turn a search into a mail filter."],
-        MAIL, "VIDEO", BLUE)
-    row("pipeline", "Producer / Consumer",
-        ["I built the threaded simulation and", "added replay from saved snapshots."],
-        PIPELINE, "GALLERY", GREEN)
-    row("genre", "Music genre classifier",
-        ["We wrote backprop in NumPy. PyTorch", "made the same 39 mistakes we did."],
-        RECORD, "RESULTS", YEL)
-    row("sudoku", "Sudoku solver",
-        ["Step through each deduction and see", "where the solver has to guess."],
-        GRID, "PLAY", RED, team=False)
+    card("jaryn", "Jaryn Mail", ["I added date search", "and saved filters."], MAIL, "VIDEO", BLUE, True)
+    card("pipeline", "Pipelines", ["I built the threaded", "simulator and replay."], PIPELINE, "GALLERY", GREEN, True)
+    card("genre", "Music genre", ["NumPy and PyTorch", "agreed on 150 clips."], RECORD, "RESULTS", YEL, True)
+    card("sudoku", "Sudoku solver", ["Follow every guess", "and deduction."], GRID, "PLAY", RED)
+    card("huffman", "Huffman", ["Turn text into a", "downloadable archive."], ARCHIVE, "TRY IT", YEL)
+    card("trees", "BST vs. red-black", ["Compare heights for", "100,000 inserts."], TREE, "CHARTS", GREEN)
