@@ -177,7 +177,7 @@ def tag():
     w = 24 + wid('Codeforces', 2) + 10 + 14 + 12
     b = R(0, 0, w, 36, BG, 'rx="8"') + px(14, 11, 'Codeforces', 2, DIM)
     b += bmp(w - 26, 11, '..wwwww\n.....ww\n....w.w\n...w..w\n..w...w\n.w.....\nw......', 2, dict(w=DIM))
-    panel('codeforces', w, 36, 'Codeforces', b, False)
+    panel('cf-tag', w, 36, 'Codeforces', b, False)
     print('tag width', w)
 
 

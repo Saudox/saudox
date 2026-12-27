@@ -10,4 +10,4 @@
 
 <img src="assets/stats.svg" width="100%" alt="Past year: 87% commits, 5% code review, 5% issues, 3% pull requests. All time: 287 commits, 35 repos, 15 team repos, 800+ solved on Codeforces">
 
-<p align="right"><a href="https://codeforces.com/profile/Saudox"><img src="assets/codeforces.svg" width="21%" alt="Codeforces"></a></p>
+<p align="right"><a href="https://codeforces.com/profile/Saudox"><img src="assets/cf-tag.svg" width="21%" alt="Codeforces"></a></p>
