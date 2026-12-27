@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="211" viewBox="0 0 480 211" role="img" font-family="Inter,DejaVu Sans,Arial,sans-serif">
+<title>Language share by bytes, excluding forks and this profile · Java 41.8%, Dart 33.3%, Python 11.3%, Other 13.5%</title>
+<defs>
+<linearGradient id="panel" x2="0.9" y2="1"><stop stop-color="#1e203f"/><stop offset="1" stop-color="#10142d"/></linearGradient>
+<linearGradient id="glow" x2="0" y2="1"><stop stop-color="#fc8599" stop-opacity=".50"/><stop offset="1" stop-color="#fc8599" stop-opacity="0"/></linearGradient>
+<linearGradient id="line"><stop stop-color="#ff849a"/><stop offset="1" stop-color="#ffda91"/></linearGradient>
+</defs>
+<rect x="1" y="1" rx="19" width="478" height="209" fill="url(#panel)" stroke="#37365b" stroke-width="2"/>
+<path d="M35 31L26 39L35 47M50 31L59 39L50 47M46 24L39 54" fill="none" stroke="#72e2d5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="70" y="48" font-size="26" fill="#fff4e4" font-weight="700" text-anchor="start">Public code</text>
+<path d="M437 45l13-13m-13 0h13v13" fill="none" stroke="#aaa6ce" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="27.00" y="78.00" width="174.33" height="18.00" rx="3" fill="#fa819f"/>
+<rect x="30.00" y="123.00" width="12.00" height="12.00" rx="3" fill="#fa819f"/>
+<text x="51" y="136" font-size="21" fill="#fff4e4" font-weight="600" text-anchor="start">Java</text>
+<text x="225" y="136" font-size="20" fill="#c1bed7" font-weight="500" text-anchor="end">41.8%</text>
+<rect x="204.33" y="78.00" width="139.00" height="18.00" rx="3" fill="#66e3cf"/>
+<rect x="252.00" y="123.00" width="12.00" height="12.00" rx="3" fill="#66e3cf"/>
+<text x="273" y="136" font-size="21" fill="#fff4e4" font-weight="600" text-anchor="start">Dart</text>
+<text x="447" y="136" font-size="20" fill="#c1bed7" font-weight="500" text-anchor="end">33.3%</text>
+<rect x="346.32" y="78.00" width="47.31" height="18.00" rx="3" fill="#ffcb81"/>
+<rect x="30.00" y="163.00" width="12.00" height="12.00" rx="3" fill="#ffcb81"/>
+<text x="51" y="176" font-size="21" fill="#fff4e4" font-weight="600" text-anchor="start">Python</text>
+<text x="225" y="176" font-size="20" fill="#c1bed7" font-weight="500" text-anchor="end">11.3%</text>
+<rect x="396.63" y="78.00" width="56.37" height="18.00" rx="3" fill="#ac9bff"/>
+<rect x="252.00" y="163.00" width="12.00" height="12.00" rx="3" fill="#ac9bff"/>
+<text x="273" y="176" font-size="21" fill="#fff4e4" font-weight="600" text-anchor="start">Other</text>
+<text x="447" y="176" font-size="20" fill="#c1bed7" font-weight="500" text-anchor="end">13.5%</text>
+
+</svg>

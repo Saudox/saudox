@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="290" viewBox="0 0 480 290" role="img" font-family="Inter,DejaVu Sans,Arial,sans-serif">
+<title>Codeforces · 1249 · Pupil · 25 contests</title>
+<defs>
+<linearGradient id="panel" x2="0.9" y2="1"><stop stop-color="#1e203f"/><stop offset="1" stop-color="#10142d"/></linearGradient>
+<linearGradient id="glow" x2="0" y2="1"><stop stop-color="#fc8599" stop-opacity=".50"/><stop offset="1" stop-color="#fc8599" stop-opacity="0"/></linearGradient>
+<linearGradient id="line"><stop stop-color="#ff849a"/><stop offset="1" stop-color="#ffda91"/></linearGradient>
+</defs>
+<rect x="1" y="1" rx="19" width="478" height="288" fill="url(#panel)" stroke="#37365b" stroke-width="2"/>
+<rect x="27.00" y="33.00" width="9.00" height="20.00" rx="2" fill="#ffcb81"/>
+<rect x="39.00" y="22.00" width="9.00" height="31.00" rx="2" fill="#7cbaff"/>
+<rect x="51.00" y="39.00" width="9.00" height="14.00" rx="2" fill="#fa819f"/>
+<text x="70" y="48" font-size="26" fill="#fff4e4" font-weight="700" text-anchor="start">Codeforces</text>
+<path d="M437 45l13-13m-13 0h13v13" fill="none" stroke="#aaa6ce" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="117" font-size="57" fill="#fff4e4" font-weight="700" text-anchor="start">1,249</text>
+<text x="451" y="95" font-size="23" fill="#66e3cf" font-weight="700" text-anchor="end">Pupil</text>
+<text x="451" y="122" font-size="22" fill="#c1bed7" font-weight="500" text-anchor="end">25 contests</text>
+<path d="M29 153H451" stroke="#3a395c" stroke-dasharray="4 6"/><path d="M29 193H451" stroke="#3a395c" stroke-dasharray="4 6"/><path d="M29 233H451" stroke="#3a395c" stroke-dasharray="4 6"/><path d="M30.0 232.0 L47.4 211.7 L64.8 189.1 L82.2 181.6 L99.7 179.6 L117.1 179.9 L134.5 175.4 L151.9 178.3 L169.3 181.4 L186.8 181.8 L204.2 179.9 L221.6 180.8 L239.0 182.2 L256.4 170.9 L273.8 169.5 L291.2 171.1 L308.7 159.0 L326.1 168.3 L343.5 177.5 L360.9 166.7 L378.3 162.3 L395.8 167.3 L413.2 156.5 L430.6 158.5 L448.0 154.0 V246H30Z" fill="url(#glow)"/><path d="M30.0 232.0 L47.4 211.7 L64.8 189.1 L82.2 181.6 L99.7 179.6 L117.1 179.9 L134.5 175.4 L151.9 178.3 L169.3 181.4 L186.8 181.8 L204.2 179.9 L221.6 180.8 L239.0 182.2 L256.4 170.9 L273.8 169.5 L291.2 171.1 L308.7 159.0 L326.1 168.3 L343.5 177.5 L360.9 166.7 L378.3 162.3 L395.8 167.3 L413.2 156.5 L430.6 158.5 L448.0 154.0" fill="none" stroke="url(#line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="448.0" cy="154.0" r="12" fill="#ffce8340"/><circle cx="448.0" cy="154.0" r="5.5" fill="#ffcb81"/><text x="28" y="269" font-size="21" fill="#c1bed7" font-weight="500" text-anchor="start">Rating history</text>
+<text x="452" y="269" font-size="21" fill="#ffcb81" font-weight="600" text-anchor="end">Peak 1,249</text>
+
+</svg>

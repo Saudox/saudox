@@ -1,11 +1,24 @@
-# Saudox (Ahmed Sherif)
+<img src="assets/harbor.svg" width="100%" alt="Saudox · Ahmed Sherif · ECPC finalist · Alexandria at sunset">
 
-I'm a Computer and Systems Engineering student at Alexandria University and an **ECPC finalist**. I compete as **Saudox**.
+<p align="center">
+  <a href="https://codeforces.com/profile/Saudox"><strong>Codeforces · 800+ solved</strong></a> ·
+  <a href="https://leetcode.com/u/Saudox/">LeetCode</a> ·
+  <a href="https://www.linkedin.com/in/saudox/">LinkedIn ↗</a>
+</p>
 
-[Codeforces](https://codeforces.com/profile/Saudox) · [LeetCode](https://leetcode.com/u/Saudox/) · [LinkedIn](https://www.linkedin.com/in/saudox/)
+<p align="center">
+  <a href="https://codeforces.com/profile/Saudox"><img width="49%" src="assets/codeforces.svg" alt="Codeforces rating history and rated contests"></a>
+  <a href="https://leetcode.com/u/Saudox/"><img width="49%" src="assets/leetcode.svg" alt="LeetCode problems solved by difficulty"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/Saudox#js-contribution-activity"><img width="49%" src="assets/github.svg" alt="Public GitHub contribution activity over the last year"></a>
+  <a href="https://github.com/Saudox?tab=repositories"><img width="49%" src="assets/languages.svg" alt="Languages by code size in my public projects, excluding forks and this profile"></a>
+</p>
 
-## Projects
+### Selected projects
 
-- [Smart Study Advisor](https://github.com/Saudox/MobileApplicationStudyAdvisor) shows which courses I can take next based on the ones I've passed. We wrote the prerequisite rules in Prolog and built a Flutter app around them.
-- [Sorting visualizer](https://github.com/Saudox/sorting) lets you watch six sorting algorithms work through an array, then compare their timings and operation counts on larger inputs.
-- [BST vs. red-black tree](https://github.com/Saudox/BST-RBT-Benchmarking) compares the two trees on the same inputs. On 100,000 nearly sorted values, I measured a height of 5,785 for the BST and 30 for the red-black tree.
+<p align="center">
+  <a href="https://github.com/Saudox/MobileApplicationStudyAdvisor"><img width="32.3%" src="assets/advisor.svg" alt="Study Advisor · Flutter and Prolog course planner"></a>
+  <a href="https://github.com/Saudox/sorting"><img width="32.3%" src="assets/sorting.svg" alt="Sorting Visualizer · Six algorithms in JavaFX"></a>
+  <a href="https://github.com/Saudox/BST-RBT-Benchmarking"><img width="32.3%" src="assets/trees.svg" alt="BST vs. red-black tree · Java benchmarks"></a>
+</p>
