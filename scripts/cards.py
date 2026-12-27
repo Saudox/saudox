@@ -118,7 +118,7 @@ ww.www.w.www
 ..ww........''')
 ABOUT=["Hi, I'm Ahmed. I study computer and systems engineering at Alexandria University.","I build full-stack web apps, mostly with Java, Spring Boot and Angular. What I like most is the system design and the algorithms behind them."]
 def about():
-    z=8;x0,y0=30,48
+    z=8;x0,y0=30,32
     art=['..rrrrrrrrrrrrrr..','.ryyyyyyyyyyyyyyr.','.ryyyyyyyyyyyyyyr.','.rrrrrrrrrrrrrrrr.']+['.rkkkkkkkkkkkkkkr.']*10+['.rrrrrrrrrrrrrrrr.','dddddddddddddddddd','dddddddddddddddddd','drrrrrrrrrrrrrrrrd']+['.rrrrrrrrrrrrrrrr.']*2+['.rrrrrkkkkkkrrrrr.']*3+['.rrrrrrrrrrrrrrrr.']*2+['.dddddddddddddddd.']
     b=bmp(x0,y0,'\n'.join(art),z,dict(r='#c8372d',y=YEL,k='#0b0f0c',d='#7d1f19'))+px(x0+72,y0+11,'CODE',2,'#141414','middle')
     b+=R(x0+36,y0+108,5,16,CREAM)+R(x0+31,y0+102,14,12,RED)+R(x0+84,y0+122,12,6,YEL)+R(x0+104,y0+122,12,6,GREEN)
@@ -130,7 +130,7 @@ def about():
         line=''
         for w in p.split()+[None]:
             if w is None or wid((line+' '+w).strip(),3)>632:
-                b+=px(204,y,line,3,CREAM);y+=32;line=w or ''
+                b+=px(204,y,line,3,CREAM);y+=29;line=w or ''
             else:line=(line+' '+w).strip()
         y+=9
     cup='.yyyyyyyyy.\nyyyyyyyyyyy\ny.yyyyyyy.y\ny.yyyyyyy.y\nyyyyyyyyyyy\n..yyyyyyy..\n...yyyyy...\n....yyy....\n....yyy....\n..yyyyyyy..\n..yyyyyyy..'
@@ -169,7 +169,7 @@ def stats():
     panel('stats',860,350,'This year: '+', '.join(f'{SHARE[k]}% {l}' for k,l in(('commits','commits'),('reviews','code review'),('prs','pull requests'),('issues','issues')))+'. '+', '.join(f'{l} {v}' for l,v in ROWS),b)
 def button():
     li='ww........\nww........\n..........\nww.wwwwww.\nww.wwwwwww\nww.ww...ww\nww.ww...ww\nww.ww...ww\nww.ww...ww\nww.ww...ww'
-    panel('linkedin',300,72,'LinkedIn',R(0,8,300,64,'#07468a','rx="8"')+R(0,0,300,63,'#0a66c2','rx="8"')+R(18,11,42,42,'#fff')+bmp(24,17,li,3,dict(w='#0a66c2'))+px(82,19,'LinkedIn',4,'#fff'),False)
+    panel('linkedin',300,72,'LinkedIn',R(0,8,300,64,'#07468a','rx="8"')+R(0,0,300,63,'#0a66c2','rx="8"')+R(18,11,42,42,'#fff')+bmp(24,17,li,3,dict(w='#0a66c2'))+px(92,19,'LinkedIn',4,'#fff'),False)
 
 
 def tag():

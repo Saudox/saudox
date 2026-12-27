@@ -15,9 +15,13 @@ for line in '''a 2054545478|b 7F48444438|c 3844444420|d 384444487F|e 3854545418|
     c,h=line.split(' ',1);h=h.replace(' ','');G[c]=list(bytes.fromhex(h))
 G.update(p=[0x1FC,0x44,0x44,0x44,0x38],q=[0x38,0x44,0x44,0x44,0x1FC],g=[0x138,0x144,0x144,0x144,0xFC],y=[0x13C,0x140,0x140,0x140,0xFC],j=[0x100,0x100,0xFD])
 G[' ']=[0,0,0]
-def wid(t,z): return (sum(len(G[c])+1 for c in t)-1)*z
+TEXT = .88  # overall text size; boxes and icons keep theirs
+
+
+def wid(t,z): return (sum(len(G[c])+1 for c in t)-1)*z*TEXT
 def px(x,y,t,z,col,a='start'):
     x-={'start':0,'middle':wid(t,z)/2,'end':wid(t,z)}[a];d=''
+    y+=z*(1-TEXT)*3.5;z*=TEXT  # stay centred on the same line
     for ch in t:
         for i,col_ in enumerate(G[ch]):
             y0=0
@@ -25,7 +29,7 @@ def px(x,y,t,z,col,a='start'):
                 if col_>>y0&1:
                     e=y0
                     while e<9 and col_>>e&1:e+=1
-                    d+=f'M{x+i*z:g} {y+y0*z:g}h{z}v{(e-y0)*z}h-{z}z';y0=e
+                    d+=f'M{x+i*z:.2f} {y+y0*z:.2f}h{z:.2f}v{(e-y0)*z:.2f}h-{z:.2f}z';y0=e
                 else:y0+=1
         x+=(len(G[ch])+1)*z
     return f'<path fill="{col}" d="{d}"/>'
