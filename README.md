@@ -1,24 +1,13 @@
-<img src="assets/harbor.svg" width="100%" alt="Saudox · Ahmed Sherif · ECPC finalist · Alexandria at sunset">
+<img src="assets/snake.svg" width="100%" alt="Saudox. A snake eats a year of GitHub activity and problem solving">
+
+<img src="assets/about.svg" width="100%" alt="Hi, I'm Ahmed. I study computer and systems engineering at Alexandria University. I build full-stack web apps, mostly with Java, Spring Boot and Angular. What I like most is the system design and the algorithms behind them. ECPC finalist.">
 
 <p align="center">
-  <a href="https://codeforces.com/profile/Saudox"><strong>Codeforces · 800+ solved</strong></a> ·
-  <a href="https://leetcode.com/u/Saudox/">LeetCode</a> ·
-  <a href="https://www.linkedin.com/in/saudox/">LinkedIn ↗</a>
+  <a href="https://www.linkedin.com/in/saudox/"><img src="assets/linkedin.svg" width="34%" alt="LinkedIn"></a>
 </p>
 
-<p align="center">
-  <a href="https://codeforces.com/profile/Saudox"><img width="49%" src="assets/codeforces.svg" alt="Codeforces rating history and rated contests"></a>
-  <a href="https://leetcode.com/u/Saudox/"><img width="49%" src="assets/leetcode.svg" alt="LeetCode problems solved by difficulty"></a>
-</p>
-<p align="center">
-  <a href="https://github.com/Saudox#js-contribution-activity"><img width="49%" src="assets/github.svg" alt="Public GitHub contribution activity over the last year"></a>
-  <a href="https://github.com/Saudox?tab=repositories"><img width="49%" src="assets/languages.svg" alt="Languages by code size in my public projects, excluding forks and this profile"></a>
-</p>
+<img src="assets/skills.svg" width="100%" alt="Languages: Java, TypeScript, Python, JavaScript, SQL, HTML, CSS, C, C++. Tools: Angular, React, Spring Boot, Node.js, PostgreSQL, MySQL, Git">
 
-### Selected projects
+<img src="assets/stats.svg" width="100%" alt="Past year: 87% commits, 5% code review, 5% issues, 3% pull requests. All time: 287 commits, 35 repos, 15 team repos, 800+ solved on Codeforces">
 
-<p align="center">
-  <a href="https://github.com/Saudox/MobileApplicationStudyAdvisor"><img width="32.3%" src="assets/advisor.svg" alt="Study Advisor · Flutter and Prolog course planner"></a>
-  <a href="https://github.com/Saudox/sorting"><img width="32.3%" src="assets/sorting.svg" alt="Sorting Visualizer · Six algorithms in JavaFX"></a>
-  <a href="https://github.com/Saudox/BST-RBT-Benchmarking"><img width="32.3%" src="assets/trees.svg" alt="BST vs. red-black tree · Java benchmarks"></a>
-</p>
+<p align="right"><a href="https://codeforces.com/profile/Saudox"><img src="assets/codeforces.svg" width="21%" alt="Codeforces"></a></p>
