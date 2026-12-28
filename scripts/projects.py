@@ -162,17 +162,65 @@ FOUR = """
 ................"""
 
 
+FOX = """
+................
+..kk........kk..
+..kok......kok..
+..kwokkkkkkowk..
+..kdwooooowodk..
+..kdoooooooodk..
+.koooaaaaaooook.
+.kooooooooooook.
+.kookkoooookkok.
+kwwokkowwokkowwk
+.kwwwwwaawwwwwk.
+..kwwwwkkwwwwk..
+...kkwwwwwwkk...
+.....kkkkkk.....
+................
+................"""
+
+
 def responsive(full, small, breakpoint):
     return (f'<style>.small{{display:none}}@media(max-width:{breakpoint}px){{'
             '.full{display:none}.small{display:inline}}</style>'
             f'<g class="full">{full}</g><g class="small">{small}</g>')
 
 
+def teaser():
+    # Small standalone link to the public handheld teaser.
+    radar = """
+......rrrrr......
+....rr.....rr....
+...r.........r...
+..r.....w.....r..
+.r......w..ww..r.
+.r........ww...r.
+r....rr..ww.....r
+r....rr.ww......r
+r..ww..www..ww..r
+r.......w.......r
+r...............r
+.r.........rr..r.
+.r......w..rr..r.
+..r.....w.....r..
+...r.........r...
+....rr.....rr....
+......rrrrr......"""
+    mark = bmp(22, 10, radar, 2.8, dict(r=RED, w=CREAM))
+    body = mark + px(91, 22, "SPAWN", 3.4, RED)
+    body += px(222, 25, "Signal Unknown", 2.4, CREAM)
+    body += "".join(R(438 + i * 10, 32, 4, 4, "#454546") for i in range(26))
+    body += R(726, 16, 112, 37, RED) + px(782, 27, "TEASER", 2.1, BG, "middle")
+    compact = mark + px(95, 19, "SPAWN", 4.4, RED) + px(825, 20, "TEASER", 4.1, CREAM, "end")
+    panel("spawn", 860, 68, "Spawn · Signal Unknown · Interactive teaser", responsive(body, compact, 620))
+
+
 def card(name, title, lines, icon, action, color, team=False):
     """The name opens the repository. The adjacent button opens the demo."""
-    art = bmp(10, 21, icon, 3, dict(w=CREAM, r=RED, b=BLUE, g=GREEN, y=YEL, d="#66666a"))
+    art = bmp(10, 21, icon, 3, dict(w=CREAM, r=RED, b=BLUE, g=GREEN, y=YEL, d="#66666a", k="#382333", o="#ff8137", a="#ffc75c"))
     short = {"genre": "Music NN", "trees": "BST / RBT", "sudoku": "Sudoku",
-             "sorting": "Sorting", "graph": "Graphs"}.get(name, title)
+             "sorting": "Sorting", "graph": "Graphs", "seek": "Hide+Seek"}.get(name, title)
     compact = art + px(68, 29, short, 4.3, color)
     art += px(68, 12, title, 2.4, color)
     if team:
@@ -203,3 +251,5 @@ if __name__ == "__main__":
     card("sorting", "Sorting replay", ["Step through six", "sorts on one array."], BARS, "REPLAY", BLUE)
     card("graph", "Graph benchmarks", ["Compare MSTs and", "shortest paths."], GRAPH, "CHARTS", RED)
     card("connect4", "Connect 4", ["Play all 42 moves", "against a minimax AI."], FOUR, "PLAY", RED)
+    card("seek", "Hide & Seek", ["Hide as the fox or", "seek as the owl."], FOX, "PLAY", GREEN, True)
+    teaser()
