@@ -3,10 +3,6 @@ import re
 
 from pixels import *
 
-# These include private repositories, so the daily job can't refresh them.
-SHARE = dict(commits=87, reviews=5, issues=5, prs=3)  # percent, past year
-ROWS = [('Commits', 287), ('Repos', 35), ('Team repos', 15), ('Solved on CF', '800+')]
-
 ICON=dict(
 Java=('''
 ...w..w.....
@@ -152,20 +148,20 @@ def skills():
     for (n,c),q in zip(row,need):
         q+=pad;b+=R(round(x,1),204,round(q,1),28,CELL)+R(round(x,1),204,28,28,c)+bmp(round(x+3.2,1),207.2,ICON[re.split('[ .]',n)[0]],1.8,dict(w='#fff'))+px(round(x+28+pad/2,1),212.5,n,z,CREAM);x+=q+8
     panel('skills',860,252,'Languages: Java, TypeScript, Python, JavaScript, SQL, HTML, CSS, C, C++. Tools: Angular, React, Spring Boot, Node.js, PostgreSQL, MySQL, Git',b)
-def stats():
+def stats(share, rows):
     cx,cy,arm,h=222,126,62,23;b=''
     cross=lambda g,c:f'<path fill="{c}" d="M{cx-h-g} {cy-arm-g}h{2*(h+g)}v{arm-h}h{arm-h}v{2*(h+g)}h-{arm-h}v{arm-h}h-{2*(h+g)}v-{arm-h}h-{arm-h}v-{2*(h+g)}h{arm-h}z"/>'
-    b+=cross(4,'#3a3a3a')+cross(0,'#2b2b2b');m=max(SHARE.values());ln=arm-9;v={k:s/m*ln for k,s in SHARE.items()}
+    b+=cross(4,'#3a3a3a')+cross(0,'#2b2b2b');m=max(share.values()) or 1;ln=arm-9;v={k:s/m*ln for k,s in share.items()}
     b+=R(cx-ln,cy-1.5,2*ln,3,GREEN)+R(cx-1.5,cy-ln,3,2*ln,GREEN)
     pts=[(cx-v['commits'],cy),(cx,cy-v['reviews']),(cx+v['issues'],cy),(cx,cy+v['prs'])]
     b+=f'<path fill="{GREEN}" fill-opacity=".55" stroke="{GREEN}" stroke-width="3" d="M'+'L'.join(f'{x:.1f} {y:.1f}' for x,y in pts)+'z"/>'
     for x,y in pts:b+=R(round(x-4,1),round(y-4,1),8,8,GREEN)+R(round(x-2,1),round(y-2,1),4,4,'#fff')
-    for x,y,k,l in[(cx,cy-arm-48,'reviews','Code review'),(cx,cy+arm+11,'prs','Pull requests'),(104,cy-18,'commits','Commits'),(332,cy-18,'issues','Issues')]:b+=px(x,y,f'{SHARE[k]}%',2.2,CREAM,'middle')+px(x,y+20,l,1.8,DIM,'middle')
+    for x,y,k,l in[(cx,cy-arm-48,'reviews','Code review'),(cx,cy+arm+11,'prs','Pull requests'),(104,cy-18,'commits','Commits'),(332,cy-18,'issues','Issues')]:b+=px(x,y,f'{share[k]}%',2.2,CREAM,'middle')+px(x,y+20,l,1.8,DIM,'middle')
     b+=px(470,26,'High scores',3,YEL)
-    for i,(l,v) in enumerate(ROWS):
+    for i,(l,v) in enumerate(rows):
         y=74+i*42;b+=px(470,y,l,2.2,CREAM)+px(832,y,str(v),2.2,GREEN,'end');a=470+wid(l,2.2)+10;e=832-wid(str(v),2.2)-10
         b+=''.join(R(round(q,1),y+13,2,2,'#4a4a4a') for q in range(int(a),int(e),9))
-    panel('stats',860,250,'This year: '+', '.join(f'{SHARE[k]}% {l}' for k,l in(('commits','commits'),('reviews','code review'),('prs','pull requests'),('issues','issues')))+'. '+', '.join(f'{l} {v}' for l,v in ROWS),b)
+    panel('stats',860,250,'Public GitHub activity over the past year: '+', '.join(f'{share[k]}% {l}' for k,l in(('commits','commits'),('reviews','code review'),('prs','pull requests'),('issues','issues')))+'. All time (public repositories, including team projects): '+', '.join(f'{l} {v}' for l,v in rows),b)
 def button():
     li='ww........\nww........\n..........\nww.wwwwww.\nww.wwwwwww\nww.ww...ww\nww.ww...ww\nww.ww...ww\nww.ww...ww\nww.ww...ww'
     panel('linkedin',300,72,'LinkedIn',R(0,8,300,64,'#07468a','rx="8"')+R(0,0,300,63,'#0a66c2','rx="8"')+R(18,11,42,42,'#fff')+bmp(24,17,li,3,dict(w='#0a66c2'))+px(90,20,'LinkedIn',3.5,'#fff'),False)
@@ -179,9 +175,8 @@ def tag():
     panel('cf-tag', round(w), 30, 'Codeforces', b, False)
     print('tag width', w)
 
-
-about()
-button()
-skills()
-stats()
-tag()
+if __name__ == '__main__':
+    about()
+    button()
+    skills()
+    tag()

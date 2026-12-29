@@ -9,7 +9,6 @@ from zoneinfo import ZoneInfo
 from pixels import *
 
 HANDLE = 'Saudox'
-SAVED = ROOT / 'data' / 'solves.json'
 CAIRO = ZoneInfo('Africa/Cairo')
 GOLD = ['', '#5f4e19', '#86701f', '#ad8d28', '#d3aa31']
 SECONDS = 48
@@ -45,6 +44,11 @@ def codeforces(saved):
         if s.get('verdict') == 'OK' and key not in seen:
             seen.add(key)
             days[dt.datetime.fromtimestamp(s['creationTimeSeconds'], CAIRO).date().isoformat()] += 1
+    if not seen:
+        raise ValueError('empty Codeforces history')
+    # The original 800+ includes private groups. Only add new, distinct public solves.
+    new = sum(n for day, n in days.items() if day > saved['baseline'])
+    saved['cf_total'] = max(saved.get('cf_total', 800), 800 + new, len(seen))
     for day, n in days.items():
         if day > saved['baseline'] and n > saved['codeforces'].get(day, [0, 0])[1]:
             saved['codeforces'][day] = [min(n, 4), n]
@@ -116,22 +120,3 @@ def draw(total, contributions, saved):
         x = round(x + 42 + wid(label, 1.8))
     panel('snake', 860, 240, f'A snake eats a year of activity: {total} GitHub contributions, {solved} problems solved, {active} active days', out)
     print(f'{total} contributions, {solved} solved, {active} active days')
-
-
-def main():
-    saved = json.loads(SAVED.read_text())
-    today = dt.datetime.now(CAIRO).date()
-    for name, update in (('Codeforces', lambda: codeforces(saved)), ('LeetCode', lambda: leetcode(saved, today))):
-        try:
-            update()
-        except Exception as error:
-            print(f'::warning::{name} was unavailable, kept the saved days ({error})')
-    draw(*github(), saved)
-    oldest = (today - dt.timedelta(400)).isoformat()
-    for k in ('codeforces', 'leetcode'):
-        saved[k] = {d: v for d, v in sorted(saved[k].items()) if d >= oldest}
-    SAVED.write_text(json.dumps(saved, indent=0, separators=(',', ':')) + '\n')
-
-
-if __name__ == '__main__':
-    main()
