@@ -18,6 +18,6 @@
 
 <img src="assets/skills.svg" width="100%" alt="Languages: Java, TypeScript, Python, JavaScript, SQL, HTML, CSS, C, C++. Tools: Angular, React, Spring Boot, Node.js, PostgreSQL, MySQL, Git">
 
-<img src="https://saudox.github.io/saudox/stats.svg" width="100%" alt="High scores. Public GitHub contribution breakdown, commits, repositories, team projects and Codeforces solves">
+<img src="https://saudox.github.io/saudox/stats.svg" width="100%" alt="High scores. GitHub contribution breakdown including private work, commits, repositories, team projects and Codeforces solves">
 
 <p align="right"><a href="https://codeforces.com/profile/Saudox"><img src="assets/cf-tag.svg" width="18%" alt="Codeforces"></a></p>

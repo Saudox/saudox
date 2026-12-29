@@ -27,7 +27,7 @@ jobs:
           restore-keys: solves-v1-
       - name: Draw the snake and high scores
         env:
-          GH_TOKEN: ${{ github.token }}
+          PROFILE_SCORES: ${{ vars.PROFILE_SCORES }}
         run: python3 scripts/refresh.py
       - uses: actions/upload-pages-artifact@v5
         with:

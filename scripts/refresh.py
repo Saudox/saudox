@@ -1,7 +1,7 @@
 """Build the two live profile panels for GitHub Pages."""
 import datetime as dt
 import json
-import subprocess
+import os
 from xml.etree import ElementTree
 
 import cards
@@ -26,48 +26,16 @@ def percentages(counts):
 
 
 def github_scores():
-    # GitHub limits each contributions collection to one year. Start at account creation.
-    now = dt.datetime.now(dt.timezone.utc)
-    years = range(2022, now.year + 1)
-    periods = []
-    for year in years:
-        end = min(now, dt.datetime(year, 12, 31, 23, 59, 59, tzinfo=dt.timezone.utc))
-        periods.append(f"""
-            y{year}: contributionsCollection(
-                from: "{year}-01-01T00:00:00Z", to: "{end:%Y-%m-%dT%H:%M:%SZ}"
-            ) {{
-                totalCommitContributions
-                commitContributionsByRepository(maxRepositories: 100) {{
-                    repository {{ id isPrivate owner {{ login }} }}
-                }}
-            }}""")
-    query = """
-        query($login: String!) {
-          user(login: $login) {
-            repositories(privacy: PUBLIC, ownerAffiliations: [OWNER]) { totalCount }
-            contributionsCollection {
-              commits: totalCommitContributions
-              reviews: totalPullRequestReviewContributions
-              prs: totalPullRequestContributions
-              issues: totalIssueContributions
-            }
-            %s
-          }
-        }""" % ''.join(periods)
-    response = subprocess.check_output([
-        'gh', 'api', 'graphql', '-f', 'query=' + query, '-f', 'login=' + snake.HANDLE
-    ], timeout=60)
-    user = json.loads(response)['data']['user']
-    commits = sum(user[f'y{year}']['totalCommitContributions'] for year in years)
-    teams = set()
-    for year in years:
-        for item in user[f'y{year}']['commitContributionsByRepository']:
-            repo = item['repository']
-            if not repo['isPrivate'] and repo['owner']['login'].lower() != snake.HANDLE.lower():
-                teams.add(repo['id'])
-    rows = [('Commits', commits), ('Repos', user['repositories']['totalCount'] + len(teams)),
-            ('Team repos', len(teams))]
-    return percentages(user['contributionsCollection']), rows
+    # The local refresh supplies counts only. Pages never needs access to private repos.
+    data = json.loads(os.environ['PROFILE_SCORES'])
+    keys = {'commits', 'repos', 'teams', 'recent', 'reviews', 'prs', 'issues'}
+    if (set(data) != keys or any(type(n) is not int or n < 0 for n in data.values())
+            or data['teams'] > data['repos'] or data['recent'] > data['commits']):
+        raise ValueError('Invalid profile counts')
+    share = percentages(dict(commits=data['recent'], reviews=data['reviews'],
+                             issues=data['issues'], prs=data['prs']))
+    rows = [('Commits', data['commits']), ('Repos', data['repos']), ('Team repos', data['teams'])]
+    return share, rows
 
 
 def main():

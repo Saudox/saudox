@@ -161,7 +161,7 @@ def stats(share, rows):
     for i,(l,v) in enumerate(rows):
         y=74+i*42;b+=px(470,y,l,2.2,CREAM)+px(832,y,str(v),2.2,GREEN,'end');a=470+wid(l,2.2)+10;e=832-wid(str(v),2.2)-10
         b+=''.join(R(round(q,1),y+13,2,2,'#4a4a4a') for q in range(int(a),int(e),9))
-    panel('stats',860,250,'Public GitHub activity over the past year: '+', '.join(f'{share[k]}% {l}' for k,l in(('commits','commits'),('reviews','code review'),('prs','pull requests'),('issues','issues')))+'. All time (public repositories, including team projects): '+', '.join(f'{l} {v}' for l,v in rows),b)
+    panel('stats',860,250,'GitHub activity over the past year: '+', '.join(f'{share[k]}% {l}' for k,l in(('commits','commits'),('reviews','code review'),('prs','pull requests'),('issues','issues')))+'. All time (public and private repositories, including team projects): '+', '.join(f'{l} {v}' for l,v in rows),b)
 def button():
     li='ww........\nww........\n..........\nww.wwwwww.\nww.wwwwwww\nww.ww...ww\nww.ww...ww\nww.ww...ww\nww.ww...ww\nww.ww...ww'
     panel('linkedin',300,72,'LinkedIn',R(0,8,300,64,'#07468a','rx="8"')+R(0,0,300,63,'#0a66c2','rx="8"')+R(18,11,42,42,'#fff')+bmp(24,17,li,3,dict(w='#0a66c2'))+px(90,20,'LinkedIn',3.5,'#fff'),False)
